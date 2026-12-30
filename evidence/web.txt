@@ -1,0 +1,75 @@
+GET /api/rooms 200
+POST /api/bookings 201
+Họp đơn Đã đặt phòng
+GET /api/bookings 200
+[
+  'Họp đơn\n\nPhòng Sen\n\n17/03/2027 · 09:00–10:00\n\nĐã đặt\nHủy lịch'
+]
+Xác nhận hủy lịch
+
+Bạn có chắc muốn hủy lịch “Họp đơn” tại Phòng Sen vào 17/03/2027 (09:00–10:00)?
+
+Quay lại
+Xác nhận hủy
+PATCH /api/bookings/4/cancel 200
+GET /api/rooms 200
+GET /api/bookings 200
+Sau tải lại [ 'Họp đơn\n\nPhòng Sen\n\n17/03/2027 · 09:00–10:00\n\nĐã hủy' ]
+GET /api/rooms 200
+POST /api/bookings 201
+Họp tuần Đã đặt 4 buổi hằng tuần
+GET /api/bookings 200
+[
+  'Họp tuần\n' +
+    '\n' +
+    'Phòng Sen\n' +
+    '\n' +
+    '17/03/2027 · 09:00–10:00\n' +
+    '\n' +
+    'Đã đặt\n' +
+    'Lặp hằng tuần\n' +
+    'Hủy lịch',
+  'Họp tuần\n' +
+    '\n' +
+    'Phòng Sen\n' +
+    '\n' +
+    '24/03/2027 · 09:00–10:00\n' +
+    '\n' +
+    'Đã đặt\n' +
+    'Lặp hằng tuần\n' +
+    'Hủy lịch',
+  'Họp tuần\n' +
+    '\n' +
+    'Phòng Sen\n' +
+    '\n' +
+    '31/03/2027 · 09:00–10:00\n' +
+    '\n' +
+    'Đã đặt\n' +
+    'Lặp hằng tuần\n' +
+    'Hủy lịch',
+  'Họp tuần\n' +
+    '\n' +
+    'Phòng Sen\n' +
+    '\n' +
+    '07/04/2027 · 09:00–10:00\n' +
+    '\n' +
+    'Đã đặt\n' +
+    'Lặp hằng tuần\n' +
+    'Hủy lịch'
+]
+Xác nhận hủy lịch
+
+Bạn có chắc muốn hủy lịch “Họp tuần” tại Phòng Sen vào 17/03/2027 (09:00–10:00)?
+
+Quay lại
+Chỉ hủy buổi này
+Hủy các buổi còn lại
+PATCH /api/bookings/5/cancel 200
+GET /api/rooms 200
+GET /api/bookings 200
+Sau tải lại [
+  'Họp tuần\n\nPhòng Sen\n\n17/03/2027 · 09:00–10:00\n\nĐã hủy\nLặp hằng tuần',
+  'Họp tuần\n\nPhòng Sen\n\n24/03/2027 · 09:00–10:00\n\nĐã hủy\nLặp hằng tuần',
+  'Họp tuần\n\nPhòng Sen\n\n31/03/2027 · 09:00–10:00\n\nĐã hủy\nLặp hằng tuần',
+  'Họp tuần\n\nPhòng Sen\n\n07/04/2027 · 09:00–10:00\n\nĐã hủy\nLặp hằng tuần'
+]

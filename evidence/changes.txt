@@ -1,0 +1,7 @@
+git diff --name-status HEAD~1 HEAD
+A	server/bookings.js
+M	server/index.js
+git log -3 --oneline
+b03a741 refactor: extract booking routes into server/bookings.js
+76eb7c0 test: capture four existing API contracts before extraction
+cea1445 chore: starting point
